@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DEMO_SUMMARY } from "@/lib/demo";
 import type { ApiErrorResponse, SummaryResponse } from "@/lib/types";
 import SummaryResult from "@/components/SummaryResult";
 
@@ -42,6 +43,11 @@ export default function SummaryForm() {
     }
   }
 
+  function handleDemo() {
+    setError(null);
+    setSummary(DEMO_SUMMARY);
+  }
+
   return (
     <div className="space-y-8">
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -67,6 +73,14 @@ export default function SummaryForm() {
             {loading ? "Summarizing..." : "Summarize"}
           </button>
         </div>
+        <button
+          type="button"
+          onClick={handleDemo}
+          disabled={loading}
+          className="text-sm font-medium text-blue-600 transition hover:text-blue-700 disabled:text-slate-400"
+        >
+          See example output (demo)
+        </button>
       </form>
 
       {loading && (
